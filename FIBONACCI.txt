@@ -1,0 +1,24 @@
+#include <stdio.h>
+long long fib(int N) {
+    if (N == 0) {
+        return 0;
+    } 
+    else if (N == 1) {
+        return 1;
+    }
+    else {
+        return fib(N - 1) + fib(N - 2);
+    }
+}
+int main() {
+    int N;
+    long long result;
+    printf("Enter the position (N) for the Fibonacci number (e.g., 6 for F6) =  ");
+    if (scanf("%d", &N) != 1 || N < 0) {
+        printf("Invalid input. Please enter a non-negative integer.\n");
+        return 1;
+    }
+    result = fib(N);
+    printf("\nThe Fibonacci number at position %d (F%d) is: %lld\n", N, N, result);
+    return 0;
+}
